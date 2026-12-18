@@ -3,195 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlphaScanner Ultra | Trading Terminal</title>
+<title>AlphaScanner Ultra | Yahoo Finance Edition</title>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
-:root{--bg:#090d13;--panel:#111823;--panel2:#161f2b;--line:#263344;--text:#e8eef6;--muted:#91a0b4;--green:#00e6a0;--red:#ff5268;--orange:#ffb547;--blue:#61a8ff}
+:root{--bg:#080d13;--panel:#111923;--panel2:#172230;--line:#29384a;--text:#e9f0f7;--muted:#91a1b5;--green:#00e6a0;--red:#ff5268;--orange:#ffb547;--blue:#69adff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Arial,Helvetica,sans-serif}
-header{padding:20px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;background:#0c121b}
-.brand{font-size:22px;font-weight:800;letter-spacing:.5px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:12px}
-.wrap{max-width:1500px;margin:auto;padding:22px}
+header{padding:19px 25px;border-bottom:1px solid var(--line);background:#0c131d;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:900;letter-spacing:.6px}.brand span{color:var(--green)}.sub{font-size:12px;color:var(--muted)}
+main{max-width:1500px;margin:auto;padding:20px}
 .toolbar,.panel,.metric,.scorebox,.mtf{background:var(--panel);border:1px solid var(--line);border-radius:13px}
-.toolbar{padding:15px;display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.toolbar{padding:15px;display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
 .field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-input,select,button{background:#0b111a;color:var(--text);border:1px solid #344357;border-radius:8px;padding:10px 12px;font-size:14px}
-input:focus,select:focus{outline:1px solid var(--green)}button{cursor:pointer;background:#087d61;border-color:#087d61;font-weight:700}button:hover{filter:brightness(1.15)}button.secondary{background:#202d3d;border-color:#344357}
-#status{color:var(--muted);font-size:12px;margin-left:auto;max-width:360px}
-.scorebox{padding:22px;text-align:center;border:2px solid #2b394b;margin-bottom:15px}
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted)}.score{font-size:72px;line-height:1.15;font-weight:900;margin:5px}.verdict{font-size:18px;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}
-.metric{padding:15px}.metric .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.metric .value{font-size:22px;font-weight:800;margin-top:5px}
-.mtfrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.mtf{padding:14px;text-align:center}.mtf strong{display:block;font-size:24px;margin-top:4px}
-.panel{padding:16px;margin:15px 0}.panel h2{font-size:16px;margin:0 0 12px}.chart{height:540px;width:100%}
-.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600}
-.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--orange)}.muted{color:var(--muted)}
-.note{font-size:12px;color:var(--muted);line-height:1.6}
-footer{padding:18px 0 35px;color:var(--muted);font-size:11px}
+input,select,button{background:#0b111a;color:var(--text);border:1px solid #34465c;border-radius:8px;padding:10px 12px;font-size:14px}
+button{cursor:pointer;background:#087d61;border-color:#087d61;font-weight:800}button.secondary{background:#202d3d;border-color:#34465c}button:disabled{opacity:.55;cursor:wait}
+#status{font-size:12px;color:var(--muted);flex:1;min-width:190px}
+.scorebox{padding:22px;text-align:center;border:2px solid #2b394b;margin-bottom:14px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted)}.score{font-size:72px;line-height:1.15;font-weight:900;margin:5px}.verdict{font-size:19px;font-weight:900}
+.mtfrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.mtf{padding:13px;text-align:center}.mtf strong{display:block;font-size:24px;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:14px 0}
+.metric{padding:14px}.metric .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.metric .value{font-size:21px;font-weight:800;margin-top:5px}
+.panel{padding:16px;margin:14px 0}.panel h2{font-size:16px;margin:0 0 12px}.chart{height:530px;width:100%}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:13px}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--orange)}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:9px;border-bottom:1px solid var(--line)}
+.note{font-size:12px;color:var(--muted);line-height:1.6}footer{padding:16px 0 30px;color:var(--muted);font-size:11px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.chart{height:430px}.score{font-size:58px}}
-@media(max-width:520px){.wrap{padding:12px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.metric{padding:11px}.metric .value{font-size:18px}.mtfrow{gap:7px}.mtf{padding:10px}.score{font-size:48px}}
+@media(max-width:520px){main{padding:11px}.grid{gap:7px}.metric{padding:10px}.metric .value{font-size:18px}.mtfrow{gap:7px}.mtf{padding:9px}.score{font-size:48px}}
 </style>
 </head>
 <body>
 <header>
- <div><div class="brand">🛡️ ALPHA<span>SCANNER</span> ULTRA</div><div class="sub">MULTI-TIMEFRAME TECHNICAL TRADING TERMINAL</div></div>
- <div class="sub">Browser edition · GitHub Pages compatible</div>
+ <div><div class="brand">🛡️ ALPHA<span>SCANNER</span> ULTRA</div><div class="sub">YAHOO FINANCE EDITION · MULTI-TIMEFRAME TECHNICAL TERMINAL</div></div>
+ <div class="sub">No Finnhub API key required</div>
 </header>
-<main class="wrap">
+<main>
  <section class="toolbar">
-  <div class="field"><label>Symbol</label><input id="symbol" value="AAPL" list="symbols" style="width:125px;text-transform:uppercase"><datalist id="symbols"><option>AAPL</option><option>NVDA</option><option>TSLA</option><option>MSFT</option><option>AMZN</option><option>GOOGL</option><option>META</option><option>AMD</option><option>PLTR</option><option>COIN</option></datalist></div>
-  <div class="field"><label>Account balance ($)</label><input id="capital" type="number" min="1" value="10000" style="width:145px"></div>
+  <div class="field"><label>US ticker / Yahoo symbol</label><input id="symbol" value="AAPL" list="symbols" style="width:145px;text-transform:uppercase"><datalist id="symbols"><option>AAPL</option><option>NVDA</option><option>TSLA</option><option>MSFT</option><option>AMZN</option><option>GOOGL</option><option>META</option><option>AMD</option><option>PLTR</option><option>COIN</option><option>BTC-USD</option></datalist></div>
+  <div class="field"><label>Account balance ($)</label><input id="capital" type="number" min="1" value="10000" style="width:140px"></div>
   <div class="field"><label>Risk per trade (%)</label><input id="risk" type="number" min="0.1" max="10" step="0.1" value="1" style="width:125px"></div>
-  <div class="field" style="min-width:220px;flex:1"><label>Finnhub API token</label><input id="token" type="password" placeholder="Enter your Finnhub API token"></div>
-  <button id="analyze">Analyze ticker</button>
-  <button class="secondary" id="saveToken">Save token</button>
-  <div id="status">Enter a Finnhub token to load market data.</div>
+  <button id="analyze">Analyze ticker</button><button class="secondary" id="refresh">Refresh data</button>
+  <div id="status">Ready. Enter a ticker and select Analyze.</div>
  </section>
 
  <section class="scorebox">
   <div class="eyebrow">TECHNICAL CONVICTION SCORE · NOT A WIN PROBABILITY</div>
-  <div class="score" id="score">--</div>
-  <div class="verdict" id="verdict">Waiting for market data</div>
-  <div class="sub" id="scoreDetail">Daily trend, RSI, volume and momentum analysis</div>
+  <div class="score" id="score">--</div><div class="verdict" id="verdict">Waiting for market data</div>
+  <div class="sub" id="scoreDetail">Trend · RSI · volume · momentum · multi-timeframe alignment</div>
  </section>
-
  <section class="mtfrow">
-  <div class="mtf"><span class="muted">15 MINUTES</span><strong id="s15">--</strong><span id="t15" class="sub">Not loaded</span></div>
-  <div class="mtf"><span class="muted">1 HOUR</span><strong id="s60">--</strong><span id="t60" class="sub">Not loaded</span></div>
-  <div class="mtf"><span class="muted">1 DAY</span><strong id="sD">--</strong><span id="tD" class="sub">Not loaded</span></div>
+  <div class="mtf"><span class="muted">15 MINUTES</span><strong id="score15">--</strong><span class="sub" id="trend15">Not loaded</span></div>
+  <div class="mtf"><span class="muted">1 HOUR</span><strong id="score60">--</strong><span class="sub" id="trend60">Not loaded</span></div>
+  <div class="mtf"><span class="muted">1 DAY</span><strong id="scoreD">--</strong><span class="sub" id="trendD">Not loaded</span></div>
  </section>
-
  <section class="grid">
   <div class="metric"><div class="label">Last price</div><div class="value" id="price">--</div></div>
   <div class="metric"><div class="label">RSI (14)</div><div class="value" id="rsi">--</div></div>
   <div class="metric"><div class="label">EMA 50</div><div class="value" id="ema">--</div></div>
-  <div class="metric"><div class="label">Volume vs average</div><div class="value" id="volume">--</div></div>
+  <div class="metric"><div class="label">Volume vs 20-bar avg</div><div class="value" id="volume">--</div></div>
  </section>
-
- <section class="panel">
-  <h2 id="chartTitle">Daily price chart</h2>
-  <div id="chart" class="chart"></div>
- </section>
-
+ <section class="panel"><h2 id="chartTitle">Daily price chart</h2><div id="chart" class="chart"></div></section>
  <section class="twocol">
-  <section class="panel">
-   <h2>⚡ Strategic trade plan</h2>
+  <section class="panel"><h2>⚡ Strategic trade plan</h2>
    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
     <div class="metric"><div class="label">Entry reference</div><div class="value" id="entry">--</div></div>
-    <div class="metric"><div class="label">Stop loss (2 × ATR)</div><div class="value bad" id="stop">--</div></div>
-    <div class="metric"><div class="label">Profit target (3.5 × ATR)</div><div class="value good" id="target">--</div></div>
+    <div class="metric"><div class="label">Stop loss · 2 × ATR</div><div class="value bad" id="stop">--</div></div>
+    <div class="metric"><div class="label">Profit target · 3.5 × ATR</div><div class="value good" id="target">--</div></div>
     <div class="metric"><div class="label">Risk / reward</div><div class="value" id="rr">--</div></div>
-   </div>
-   <p id="shares" class="note">Position size will appear after analysis.</p>
+   </div><p id="shares" class="note">Position sizing appears after analysis.</p>
   </section>
-  <section class="panel">
-   <h2>Signal diagnostics</h2>
-   <table><tbody id="diagnostics">
-    <tr><td>Daily trend</td><td>--</td></tr><tr><td>RSI momentum</td><td>--</td></tr><tr><td>Volume confirmation</td><td>--</td></tr><tr><td>15m / 1h alignment</td><td>--</td></tr>
-   </tbody></table>
-  </section>
+  <section class="panel"><h2>Signal diagnostics</h2><table><tbody id="diagnostics">
+   <tr><td>Daily trend</td><td>--</td></tr><tr><td>RSI momentum</td><td>--</td></tr><tr><td>Volume confirmation</td><td>--</td></tr><tr><td>MTF alignment</td><td>--</td></tr>
+  </tbody></table></section>
  </section>
- <section class="panel">
-  <h2>Important data & risk notes</h2>
-  <p class="note">This browser app retrieves candles from Finnhub. Create a Finnhub API token and enter it above. The token is stored only in this browser if you select “Save token”. Free API plans have rate limits and data-availability restrictions. Intraday data may be delayed or unavailable for some symbols.</p>
-  <p class="note">The score is a rule-based technical indicator, not artificial intelligence and not a statistical probability of profit. ATR targets are illustrative calculations, not guaranteed execution prices. This tool is for research and education, not financial advice. Always verify prices, liquidity, spreads, corporate actions and trading costs before placing a trade.</p>
+ <section class="panel"><h2>Data connection & limitations</h2>
+  <p class="note">This version uses Yahoo Finance chart data and does not require a Finnhub API key. Yahoo Finance does not provide a supported public browser API. Some browsers or networks block direct requests because of CORS, and Yahoo may rate-limit requests. If data loading fails, try again later or host a small server-side data proxy. The page tries more than one Yahoo endpoint and a public CORS fallback, but these services are not guaranteed.</p>
+  <p class="note">Yahoo intraday history is limited: 15-minute data is generally available only for recent periods. A missing intraday timeframe will be shown as unavailable; daily analysis can still load. Quotes may be delayed. The score is a rule-based technical indicator, not AI or a statistical probability of profit. Targets are illustrative, not guaranteed execution prices. This is not financial advice.</p>
  </section>
- <footer>AlphaScanner Ultra · Independent browser interface · Market data provided by Finnhub · Not affiliated with Finnhub.</footer>
+ <footer>AlphaScanner Ultra · Yahoo Finance data · Independent research interface · Not affiliated with Yahoo.</footer>
 </main>
 <script>
-const $ = id => document.getElementById(id);
-let datasets = {};
-function fmt(n){return Number.isFinite(n)?'$'+n.toFixed(2):'--'}
-function avg(a){const v=a.filter(Number.isFinite);return v.length?v.reduce((x,y)=>x+y,0)/v.length:NaN}
-function ema(values,period){let out=[],k=2/(period+1),prev;values.forEach((v,i)=>{prev=i===0?v:v*k+prev*(1-k);out.push(prev)});return out}
-function rsi(values,period=14){
- let out=Array(values.length).fill(null),g=0,l=0;
- if(values.length<=period)return out;
- for(let i=1;i<=period;i++){let d=values[i]-values[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}
- g/=period;l/=period;out[period]=l===0?(g===0?50:100):100-100/(1+g/l);
- for(let i=period+1;i<values.length;i++){let d=values[i]-values[i-1];g=(g*(period-1)+Math.max(d,0))/period;l=(l*(period-1)+Math.max(-d,0))/period;out[i]=l===0?(g===0?50:100):100-100/(1+g/l)}
- return out;
-}
+const $=id=>document.getElementById(id);
+const fmt=n=>Number.isFinite(n)?'$'+n.toFixed(2):'--';
+const avg=a=>{let v=a.filter(Number.isFinite);return v.length?v.reduce((x,y)=>x+y,0)/v.length:NaN};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ema(a,p){let out=[],k=2/(p+1),prev; a.forEach((v,i)=>{prev=i===0?v:v*k+prev*(1-k);out.push(prev)});return out}
 function sma(a,p){return a.map((_,i)=>i<p-1?null:avg(a.slice(i-p+1,i+1)))}
-function std(a){return Math.sqrt(avg(a.map(x=>(x-avg(a))**2)))}
-function boll(a,p=20){return a.map((_,i)=>{if(i<p-1)return [null,null];let s=a.slice(i-p+1,i+1),m=avg(s),d=std(s);return [m+2*d,m-2*d]})}
-function atr(c,p=14){
- let tr=c.map((x,i)=>i===0?x.h-x.l:Math.max(x.h-x.l,Math.abs(x.h-c[i-1].c),Math.abs(x.l-c[i-1].c)));
- let out=Array(c.length).fill(null);if(c.length<p)return out;
- let prev=avg(tr.slice(0,p));out[p-1]=prev;
- for(let i=p;i<c.length;i++){prev=(prev*(p-1)+tr[i])/p;out[i]=prev}return out;
-}
-function analyze(c){
- const close=c.map(x=>x.c),vol=c.map(x=>x.v),e50=ema(close,50),s20=sma(close,20),rs=rsi(close),a=atr(c),bb=boll(close);
- const i=c.length-1,price=close[i],r=rs[i]??50,avgVol=avg(vol.slice(-21,-1)),volOk=Number.isFinite(avgVol)&&vol[i]>avgVol;
- const ret= i>=5 ? price/close[i-5]-1 : 0;
- let score=50;
- score+=price>e50[i]?15:-10;
- score+=price>s20[i]?8:-5;
- score+=r>=50&&r<=68?12:r>68&&r<=75?4:r<35?-8:r>75?-15:0;
- score+=volOk?8:0;
- score+=Math.max(-10,Math.min(10,ret*100));
- score=Math.max(0,Math.min(100,Math.round(score)));
- return {score,price,rsi:r,ema:e50[i],sma:s20[i],volOk,avgVol,atr:a[i],bb,emaSeries:e50,smaSeries:s20,ret};
+function rsi(a,p=14){let out=Array(a.length).fill(null);if(a.length<=p)return out;let g=0,l=0;for(let i=1;i<=p;i++){let d=a[i]-a[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}g/=p;l/=p;out[p]=l===0?(g===0?50:100):100-100/(1+g/l);for(let i=p+1;i<a.length;i++){let d=a[i]-a[i-1];g=(g*(p-1)+Math.max(d,0))/p;l=(l*(p-1)+Math.max(-d,0))/p;out[i]=l===0?(g===0?50:100):100-100/(1+g/l)}return out}
+function atr(c,p=14){let tr=c.map((x,i)=>i===0?x.h-x.l:Math.max(x.h-x.l,Math.abs(x.h-c[i-1].c),Math.abs(x.l-c[i-1].c)));let out=Array(c.length).fill(null);if(c.length<p)return out;let prev=avg(tr.slice(0,p));out[p-1]=prev;for(let i=p;i<c.length;i++){prev=(prev*(p-1)+tr[i])/p;out[i]=prev}return out}
+function bands(a,p=20){return a.map((_,i)=>{if(i<p-1)return [null,null];let s=a.slice(i-p+1,i+1),m=avg(s),sd=Math.sqrt(avg(s.map(x=>(x-m)**2)));return [m+2*sd,m-2*sd]})}
+function calc(c){
+ const cl=c.map(x=>x.c),vol=c.map(x=>x.v||0),e=ema(cl,50),s=sma(cl,20),rr=rsi(cl),aa=atr(c),bb=bands(cl),i=c.length-1;
+ const price=cl[i],r=rr[i]??50,avgV=avg(vol.slice(Math.max(0,i-20),i)),volOK=Number.isFinite(avgV)&&avgV>0&&vol[i]>avgV;
+ const mom=i>=5?(price/cl[i-5]-1):0;
+ let score=50+(price>e[i]?15:-10)+(price>s[i]?8:-5)+(r>=50&&r<=68?12:r>68&&r<=75?4:r<35?-8:r>75?-15:0)+(volOK?8:0)+Math.max(-10,Math.min(10,mom*100));
+ return {score:Math.max(0,Math.min(100,Math.round(score))),price,rsi:r,ema:e[i],sma:s[i],volOK,avgV,atr:aa[i],bb,e,s,mom};
 }
 function verdict(s){return s>=90?'STRONG BUY':s>=80?'BUY':s>=60?'BULLISH':s>=40?'NEUTRAL':'BEARISH'}
-function colorScore(s){return s>=80?'var(--green)':s>=60?'var(--orange)':'var(--red)'}
-async function loadCandles(symbol,resolution,days,step){
- const token=$('token').value.trim();if(!token)throw new Error('Enter your Finnhub API token first.');
- const to=Math.floor(Date.now()/1000),from=to-days*86400;
- const url=`https://finnhub.io/api/v1/stock/candle?symbol=${encodeURIComponent(symbol)}&resolution=${resolution}&from=${from}&to=${to}&token=${encodeURIComponent(token)}`;
- const response=await fetch(url);if(!response.ok)throw new Error(`Finnhub HTTP ${response.status}`);
- const data=await response.json();if(data.s!=='ok'||!data.c?.length)throw new Error(`No ${resolution} candles returned for ${symbol}. Check symbol, token and API access.`);
- return data.t.map((t,i)=>({time:new Date(t*1000),o:data.o[i],h:data.h[i],l:data.l[i],c:data.c[i],v:data.v[i]}));
+function scColor(s){return s>=80?'#00e6a0':s>=60?'#ffb547':'#ff5268'}
+function yahooUrl(sym,interval,range,host){return `https://${host}/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=${interval}&events=div%2Csplits`}
+async function fetchYahoo(sym,interval,range){
+ const hosts=['query1.finance.yahoo.com','query2.finance.yahoo.com'];
+ let errors=[];
+ for(const host of hosts){
+  const u=yahooUrl(sym,interval,range,host);
+  try{
+   const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+   const j=await r.json();const result=j.chart?.result?.[0];
+   if(j.chart?.error)throw new Error(j.chart.error.description||'Yahoo API error');
+   if(!result)throw new Error('No chart result');
+   return parseYahoo(result);
+  }catch(e){errors.push(host+': '+e.message)}
+ }
+ // Last-resort public CORS proxy. This is not operated or guaranteed by Yahoo.
+ const proxied='https://api.allorigins.win/raw?url='+encodeURIComponent(yahooUrl(sym,interval,range,hosts[0]));
+ try{const r=await fetch(proxied);if(!r.ok)throw new Error('Proxy HTTP '+r.status);const j=await r.json();const result=j.chart?.result?.[0];if(!result)throw new Error(j.chart?.error?.description||'No chart data');return parseYahoo(result)}
+ catch(e){errors.push('CORS fallback: '+e.message)}
+ throw new Error('Yahoo data request failed. '+errors.join(' | '));
+}
+function parseYahoo(result){
+ const q=result.indicators?.quote?.[0],ts=result.timestamp||[];
+ if(!q||!ts.length)throw new Error('Yahoo returned no candles');
+ let rows=[];
+ for(let i=0;i<ts.length;i++){
+  const o=q.open?.[i],h=q.high?.[i],l=q.low?.[i],c=q.close?.[i],v=q.volume?.[i]??0;
+  if([o,h,l,c].every(Number.isFinite))rows.push({time:new Date(ts[i]*1000),o,h,l,c,v});
+ }
+ if(!rows.length)throw new Error('No valid OHLC candles in Yahoo response');
+ return rows;
 }
 function drawChart(c,a){
- const dates=c.map(x=>x.time),bb=a.bb;
+ const x=c.map(z=>z.time),bb=a.bb;
  const traces=[
-  {x:dates,open:c.map(x=>x.o),high:c.map(x=>x.h),low:c.map(x=>x.l),close:c.map(x=>x.c),type:'candlestick',name:'Price',increasing:{line:{color:'#00d49a'}},decreasing:{line:{color:'#ff5268'}}},
-  {x:dates,y:a.emaSeries,type:'scatter',mode:'lines',name:'EMA 50',line:{color:'#ffd166',width:1.5}},
-  {x:dates,y:a.smaSeries,type:'scatter',mode:'lines',name:'SMA 20',line:{color:'#61a8ff',width:1.2}},
-  {x:dates,y:bb.map(x=>x[0]),type:'scatter',mode:'lines',name:'BB Upper',line:{color:'rgba(150,190,220,.35)',width:1}},
-  {x:dates,y:bb.map(x=>x[1]),type:'scatter',mode:'lines',name:'BB Lower',line:{color:'rgba(150,190,220,.35)',width:1},fill:'tonexty',fillcolor:'rgba(150,190,220,.06)'}
+  {x,open:c.map(z=>z.o),high:c.map(z=>z.h),low:c.map(z=>z.l),close:c.map(z=>z.c),type:'candlestick',name:'Price',increasing:{line:{color:'#00d49a'}},decreasing:{line:{color:'#ff5268'}}},
+  {x,y:a.e,type:'scatter',mode:'lines',name:'EMA 50',line:{color:'#ffd166',width:1.5}},
+  {x,y:a.s,type:'scatter',mode:'lines',name:'SMA 20',line:{color:'#69adff',width:1.2}},
+  {x,y:bb.map(z=>z[0]),type:'scatter',mode:'lines',name:'BB Upper',line:{color:'rgba(150,190,220,.35)',width:1}},
+  {x,y:bb.map(z=>z[1]),type:'scatter',mode:'lines',name:'BB Lower',line:{color:'rgba(150,190,220,.35)',width:1},fill:'tonexty',fillcolor:'rgba(150,190,220,.06)'}
  ];
- Plotly.newPlot('chart',traces,{paper_bgcolor:'#111823',plot_bgcolor:'#111823',font:{color:'#dce6f2'},margin:{l:55,r:20,t:15,b:45},xaxis:{gridcolor:'#263344',rangeslider:{visible:false}},yaxis:{gridcolor:'#263344',side:'right'},legend:{orientation:'h',y:1.12},hovermode:'x unified'},{responsive:true,displaylogo:false});
+ Plotly.newPlot('chart',traces,{paper_bgcolor:'#111923',plot_bgcolor:'#111923',font:{color:'#dce6f2'},margin:{l:55,r:20,t:15,b:45},xaxis:{gridcolor:'#29384a',rangeslider:{visible:false}},yaxis:{gridcolor:'#29384a',side:'right'},legend:{orientation:'h',y:1.12},hovermode:'x unified'},{responsive:true,displaylogo:false});
 }
-function setMtf(id,a){$(id).textContent=a.score+'/100';$(id).style.color=colorScore(a.score);$('t'+id.slice(1)).textContent=verdict(a.score)}
-function showPlan(a,capital,risk){
- const stop=a.price-2*a.atr,target=a.price+3.5*a.atr,riskPer=a.price-stop;
- const riskCash=capital*risk/100;
- const shares=riskPer>0?Math.max(0,Math.min(Math.floor(riskCash/riskPer),Math.floor(capital/a.price))):0;
+function setTimeframe(scoreId,trendId,a){
+ if(!a){$(scoreId).textContent='N/A';$(trendId).textContent='Data unavailable';$(scoreId).style.color='#91a1b5';return}
+ $(scoreId).textContent=a.score+'/100';$(scoreId).style.color=scColor(a.score);$(trendId).textContent=verdict(a.score);
+}
+function showPlan(a){
+ const capital=Math.max(0,Number($('capital').value)||0),risk=Math.max(0,Number($('risk').value)||0);
+ const stop=a.price-2*a.atr,target=a.price+3.5*a.atr,riskPer=a.price-stop,riskCash=capital*risk/100;
+ const shares=Number.isFinite(riskPer)&&riskPer>0&&a.price>0?Math.max(0,Math.min(Math.floor(riskCash/riskPer),Math.floor(capital/a.price))):0;
  $('entry').textContent=fmt(a.price);$('stop').textContent=fmt(stop);$('target').textContent=fmt(target);
  $('rr').textContent=riskPer>0?((target-a.price)/riskPer).toFixed(2)+' : 1':'--';
- $('shares').textContent=`Indicative position size: ${shares.toLocaleString()} shares · Risk budget: ${fmt(riskCash)} · Estimated position value: ${fmt(shares*a.price)}. Excludes fees and slippage.`;
+ $('shares').textContent=`Indicative size: ${shares.toLocaleString()} shares · Risk budget: ${fmt(riskCash)} · Position value: ${fmt(shares*a.price)}. Fees and slippage excluded.`;
 }
 async function run(){
  const symbol=$('symbol').value.trim().toUpperCase();if(!symbol){$('status').textContent='Enter a ticker symbol.';return}
- $('symbol').value=symbol;$('status').textContent='Loading daily, hourly and 15-minute candles…';$('analyze').disabled=true;
+ $('analyze').disabled=true;$('refresh').disabled=true;$('status').textContent=`Requesting Yahoo Finance data for ${symbol}…`;
+ $('score').textContent='…';$('verdict').textContent='Loading market data';
  try{
-  const [d,h,m]=await Promise.all([loadCandles(symbol,'D',365),loadCandles(symbol,'60',30),loadCandles(symbol,'15',5)]);
-  if(d.length<55||h.length<50||m.length<30)throw new Error('Not enough candle history for a reliable calculation on all three timeframes.');
-  const ad=analyze(d),ah=analyze(h),am=analyze(m);datasets={d,h,m};
-  $('score').textContent=ad.score;$('score').style.color=colorScore(ad.score);
-  $('verdict').textContent=verdict(ad.score);$('verdict').style.color=colorScore(ad.score);
-  $('scoreDetail').textContent=`5-candle momentum: ${(ad.ret*100).toFixed(2)}% · Daily trend ${ad.price>ad.ema?'above':'below'} EMA50`;
+  // Daily data is the required core. Intraday failures do not block the daily analysis.
+  const daily=await fetchYahoo(symbol,'1d','1y');
+  if(daily.length<55)throw new Error(`Only ${daily.length} daily candles received; at least 55 are needed.`);
+  const ad=calc(daily);
+  let hourly=null,quarter=null,errors=[];
+  const intraday=await Promise.allSettled([fetchYahoo(symbol,'60m','1mo'),fetchYahoo(symbol,'15m','5d')]);
+  if(intraday[0].status==='fulfilled'&&intraday[0].value.length>=50)hourly=calc(intraday[0].value);else errors.push('1h: '+(intraday[0].reason?.message||'insufficient candles'));
+  if(intraday[1].status==='fulfilled'&&intraday[1].value.length>=30)quarter=calc(intraday[1].value);else errors.push('15m: '+(intraday[1].reason?.message||'insufficient candles'));
+  // Show daily result even if intraday feeds are unavailable. MTF confirmation adjusts score only when both exist.
+  let finalScore=ad.score;
+  if(hourly&&quarter){finalScore=Math.max(0,Math.min(100,Math.round(ad.score+(hourly.score>=60&&quarter.score>=60?5:hourly.score<40&&quarter.score<40?-5:0))))}
+  $('score').textContent=finalScore;$('score').style.color=scColor(finalScore);
+  $('verdict').textContent=verdict(finalScore);$('verdict').style.color=scColor(finalScore);
+  $('scoreDetail').textContent=`Daily base score ${ad.score}/100 · 5-bar momentum ${(ad.mom*100).toFixed(2)}% · MTF adjustment ${finalScore-ad.score>=0?'+':''}${finalScore-ad.score}`;
   $('price').textContent=fmt(ad.price);$('rsi').textContent=ad.rsi.toFixed(1);$('ema').textContent=fmt(ad.ema);
-  $('volume').textContent=ad.avgVol?((d[d.length-1].v/ad.avgVol).toFixed(2)+'×'):'N/A';
-  setMtf('s15',am);setMtf('s60',ah);setMtf('sD',ad);
-  $('chartTitle').textContent=`${symbol} · Daily candles · SMA20 / EMA50 / Bollinger Bands`;drawChart(d,ad);
-  showPlan(ad,Number($('capital').value)||0,Number($('risk').value)||0);
-  const align=am.score>=60&&ah.score>=60?'Bullish alignment':am.score<40&&ah.score<40?'Bearish alignment':'Mixed signals';
+  $('volume').textContent=ad.avgV?((daily[daily.length-1].v/ad.avgV).toFixed(2)+'×'):'N/A';
+  setTimeframe('scoreD','trendD',ad);setTimeframe('score60','trend60',hourly);setTimeframe('score15','trend15',quarter);
+  $('chartTitle').textContent=`${symbol} · Daily candles · SMA20 / EMA50 / Bollinger Bands`;drawChart(daily,ad);showPlan(ad);
+  const alignment=hourly&&quarter?(hourly.score>=60&&quarter.score>=60?'Bullish alignment':hourly.score<40&&quarter.score<40?'Bearish alignment':'Mixed signals'):'Not available';
   $('diagnostics').innerHTML=`<tr><td>Daily trend vs EMA50</td><td class="${ad.price>ad.ema?'good':'bad'}">${ad.price>ad.ema?'Bullish':'Bearish'}</td></tr>
   <tr><td>RSI momentum</td><td class="${ad.rsi>=50&&ad.rsi<=68?'good':'warn'}">${ad.rsi.toFixed(1)}</td></tr>
-  <tr><td>Volume confirmation</td><td class="${ad.volOk?'good':'warn'}">${ad.volOk?'Above 20-period average':'Not confirmed'}</td></tr>
-  <tr><td>15m / 1h alignment</td><td class="${align==='Bullish alignment'?'good':align==='Bearish alignment'?'bad':'warn'}">${align}</td></tr>`;
-  $('status').textContent=`Loaded ${d.length} daily, ${h.length} hourly and ${m.length} 15-minute candles for ${symbol}.`;
- }catch(e){$('status').textContent=e.message;console.error(e)}
- finally{$('analyze').disabled=false}
+  <tr><td>Volume confirmation</td><td class="${ad.volOK?'good':'warn'}">${ad.volOK?'Above 20-bar average':'Not confirmed'}</td></tr>
+  <tr><td>15m / 1h alignment</td><td class="${alignment==='Bullish alignment'?'good':alignment==='Bearish alignment'?'bad':'warn'}">${alignment}</td></tr>`;
+  $('status').textContent=`Daily data loaded: ${daily.length} candles. ${errors.length?errors.join(' · '):'All three timeframes loaded.'}`;
+ }catch(e){$('status').textContent=e.message;$('verdict').textContent='Data unavailable';$('score').textContent='--';console.error(e)}
+ finally{$('analyze').disabled=false;$('refresh').disabled=false}
 }
-$('analyze').addEventListener('click',run);
-$('saveToken').addEventListener('click',()=>{const t=$('token').value.trim();if(t){localStorage.setItem('alpha_finnhub_token',t);$('status').textContent='API token saved in this browser.'}else $('status').textContent='Enter a token before saving.'});
+$('analyze').addEventListener('click',run);$('refresh').addEventListener('click',run);
 $('symbol').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
-$('token').value=localStorage.getItem('alpha_finnhub_token')||'';
 </script>
-</body>
-</html>
+</body></html>
