@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaScanner Ultra | Trading Terminal</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root{--bg:#090d13;--panel:#111823;--panel2:#161f2b;--line:#263344;--text:#e8eef6;--muted:#91a0b4;--green:#00e6a0;--red:#ff5268;--orange:#ffb547;--blue:#61a8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{padding:20px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;background:#0c121b}
+.brand{font-size:22px;font-weight:800;letter-spacing:.5px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:12px}
+.wrap{max-width:1500px;margin:auto;padding:22px}
+.toolbar,.panel,.metric,.scorebox,.mtf{background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.toolbar{padding:15px;display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+input,select,button{background:#0b111a;color:var(--text);border:1px solid #344357;border-radius:8px;padding:10px 12px;font-size:14px}
+input:focus,select:focus{outline:1px solid var(--green)}button{cursor:pointer;background:#087d61;border-color:#087d61;font-weight:700}button:hover{filter:brightness(1.15)}button.secondary{background:#202d3d;border-color:#344357}
+#status{color:var(--muted);font-size:12px;margin-left:auto;max-width:360px}
+.scorebox{padding:22px;text-align:center;border:2px solid #2b394b;margin-bottom:15px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted)}.score{font-size:72px;line-height:1.15;font-weight:900;margin:5px}.verdict{font-size:18px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}
+.metric{padding:15px}.metric .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.metric .value{font-size:22px;font-weight:800;margin-top:5px}
+.mtfrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.mtf{padding:14px;text-align:center}.mtf strong{display:block;font-size:24px;margin-top:4px}
+.panel{padding:16px;margin:15px 0}.panel h2{font-size:16px;margin:0 0 12px}.chart{height:540px;width:100%}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600}
+.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--orange)}.muted{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+footer{padding:18px 0 35px;color:var(--muted);font-size:11px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.chart{height:430px}.score{font-size:58px}}
+@media(max-width:520px){.wrap{padding:12px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.metric{padding:11px}.metric .value{font-size:18px}.mtfrow{gap:7px}.mtf{padding:10px}.score{font-size:48px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">🛡️ ALPHA<span>SCANNER</span> ULTRA</div><div class="sub">MULTI-TIMEFRAME TECHNICAL TRADING TERMINAL</div></div>
+ <div class="sub">Browser edition · GitHub Pages compatible</div>
+</header>
+<main class="wrap">
+ <section class="toolbar">
+  <div class="field"><label>Symbol</label><input id="symbol" value="AAPL" list="symbols" style="width:125px;text-transform:uppercase"><datalist id="symbols"><option>AAPL</option><option>NVDA</option><option>TSLA</option><option>MSFT</option><option>AMZN</option><option>GOOGL</option><option>META</option><option>AMD</option><option>PLTR</option><option>COIN</option></datalist></div>
+  <div class="field"><label>Account balance ($)</label><input id="capital" type="number" min="1" value="10000" style="width:145px"></div>
+  <div class="field"><label>Risk per trade (%)</label><input id="risk" type="number" min="0.1" max="10" step="0.1" value="1" style="width:125px"></div>
+  <div class="field" style="min-width:220px;flex:1"><label>Finnhub API token</label><input id="token" type="password" placeholder="Enter your Finnhub API token"></div>
+  <button id="analyze">Analyze ticker</button>
+  <button class="secondary" id="saveToken">Save token</button>
+  <div id="status">Enter a Finnhub token to load market data.</div>
+ </section>
+
+ <section class="scorebox">
+  <div class="eyebrow">TECHNICAL CONVICTION SCORE · NOT A WIN PROBABILITY</div>
+  <div class="score" id="score">--</div>
+  <div class="verdict" id="verdict">Waiting for market data</div>
+  <div class="sub" id="scoreDetail">Daily trend, RSI, volume and momentum analysis</div>
+ </section>
+
+ <section class="mtfrow">
+  <div class="mtf"><span class="muted">15 MINUTES</span><strong id="s15">--</strong><span id="t15" class="sub">Not loaded</span></div>
+  <div class="mtf"><span class="muted">1 HOUR</span><strong id="s60">--</strong><span id="t60" class="sub">Not loaded</span></div>
+  <div class="mtf"><span class="muted">1 DAY</span><strong id="sD">--</strong><span id="tD" class="sub">Not loaded</span></div>
+ </section>
+
+ <section class="grid">
+  <div class="metric"><div class="label">Last price</div><div class="value" id="price">--</div></div>
+  <div class="metric"><div class="label">RSI (14)</div><div class="value" id="rsi">--</div></div>
+  <div class="metric"><div class="label">EMA 50</div><div class="value" id="ema">--</div></div>
+  <div class="metric"><div class="label">Volume vs average</div><div class="value" id="volume">--</div></div>
+ </section>
+
+ <section class="panel">
+  <h2 id="chartTitle">Daily price chart</h2>
+  <div id="chart" class="chart"></div>
+ </section>
+
+ <section class="twocol">
+  <section class="panel">
+   <h2>⚡ Strategic trade plan</h2>
+   <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="metric"><div class="label">Entry reference</div><div class="value" id="entry">--</div></div>
+    <div class="metric"><div class="label">Stop loss (2 × ATR)</div><div class="value bad" id="stop">--</div></div>
+    <div class="metric"><div class="label">Profit target (3.5 × ATR)</div><div class="value good" id="target">--</div></div>
+    <div class="metric"><div class="label">Risk / reward</div><div class="value" id="rr">--</div></div>
+   </div>
+   <p id="shares" class="note">Position size will appear after analysis.</p>
+  </section>
+  <section class="panel">
+   <h2>Signal diagnostics</h2>
+   <table><tbody id="diagnostics">
+    <tr><td>Daily trend</td><td>--</td></tr><tr><td>RSI momentum</td><td>--</td></tr><tr><td>Volume confirmation</td><td>--</td></tr><tr><td>15m / 1h alignment</td><td>--</td></tr>
+   </tbody></table>
+  </section>
+ </section>
+ <section class="panel">
+  <h2>Important data & risk notes</h2>
+  <p class="note">This browser app retrieves candles from Finnhub. Create a Finnhub API token and enter it above. The token is stored only in this browser if you select “Save token”. Free API plans have rate limits and data-availability restrictions. Intraday data may be delayed or unavailable for some symbols.</p>
+  <p class="note">The score is a rule-based technical indicator, not artificial intelligence and not a statistical probability of profit. ATR targets are illustrative calculations, not guaranteed execution prices. This tool is for research and education, not financial advice. Always verify prices, liquidity, spreads, corporate actions and trading costs before placing a trade.</p>
+ </section>
+ <footer>AlphaScanner Ultra · Independent browser interface · Market data provided by Finnhub · Not affiliated with Finnhub.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let datasets = {};
+function fmt(n){return Number.isFinite(n)?'$'+n.toFixed(2):'--'}
+function avg(a){const v=a.filter(Number.isFinite);return v.length?v.reduce((x,y)=>x+y,0)/v.length:NaN}
+function ema(values,period){let out=[],k=2/(period+1),prev;values.forEach((v,i)=>{prev=i===0?v:v*k+prev*(1-k);out.push(prev)});return out}
+function rsi(values,period=14){
+ let out=Array(values.length).fill(null),g=0,l=0;
+ if(values.length<=period)return out;
+ for(let i=1;i<=period;i++){let d=values[i]-values[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}
+ g/=period;l/=period;out[period]=l===0?(g===0?50:100):100-100/(1+g/l);
+ for(let i=period+1;i<values.length;i++){let d=values[i]-values[i-1];g=(g*(period-1)+Math.max(d,0))/period;l=(l*(period-1)+Math.max(-d,0))/period;out[i]=l===0?(g===0?50:100):100-100/(1+g/l)}
+ return out;
+}
+function sma(a,p){return a.map((_,i)=>i<p-1?null:avg(a.slice(i-p+1,i+1)))}
+function std(a){return Math.sqrt(avg(a.map(x=>(x-avg(a))**2)))}
+function boll(a,p=20){return a.map((_,i)=>{if(i<p-1)return [null,null];let s=a.slice(i-p+1,i+1),m=avg(s),d=std(s);return [m+2*d,m-2*d]})}
+function atr(c,p=14){
+ let tr=c.map((x,i)=>i===0?x.h-x.l:Math.max(x.h-x.l,Math.abs(x.h-c[i-1].c),Math.abs(x.l-c[i-1].c)));
+ let out=Array(c.length).fill(null);if(c.length<p)return out;
+ let prev=avg(tr.slice(0,p));out[p-1]=prev;
+ for(let i=p;i<c.length;i++){prev=(prev*(p-1)+tr[i])/p;out[i]=prev}return out;
+}
+function analyze(c){
+ const close=c.map(x=>x.c),vol=c.map(x=>x.v),e50=ema(close,50),s20=sma(close,20),rs=rsi(close),a=atr(c),bb=boll(close);
+ const i=c.length-1,price=close[i],r=rs[i]??50,avgVol=avg(vol.slice(-21,-1)),volOk=Number.isFinite(avgVol)&&vol[i]>avgVol;
+ const ret= i>=5 ? price/close[i-5]-1 : 0;
+ let score=50;
+ score+=price>e50[i]?15:-10;
+ score+=price>s20[i]?8:-5;
+ score+=r>=50&&r<=68?12:r>68&&r<=75?4:r<35?-8:r>75?-15:0;
+ score+=volOk?8:0;
+ score+=Math.max(-10,Math.min(10,ret*100));
+ score=Math.max(0,Math.min(100,Math.round(score)));
+ return {score,price,rsi:r,ema:e50[i],sma:s20[i],volOk,avgVol,atr:a[i],bb,emaSeries:e50,smaSeries:s20,ret};
+}
+function verdict(s){return s>=90?'STRONG BUY':s>=80?'BUY':s>=60?'BULLISH':s>=40?'NEUTRAL':'BEARISH'}
+function colorScore(s){return s>=80?'var(--green)':s>=60?'var(--orange)':'var(--red)'}
+async function loadCandles(symbol,resolution,days,step){
+ const token=$('token').value.trim();if(!token)throw new Error('Enter your Finnhub API token first.');
+ const to=Math.floor(Date.now()/1000),from=to-days*86400;
+ const url=`https://finnhub.io/api/v1/stock/candle?symbol=${encodeURIComponent(symbol)}&resolution=${resolution}&from=${from}&to=${to}&token=${encodeURIComponent(token)}`;
+ const response=await fetch(url);if(!response.ok)throw new Error(`Finnhub HTTP ${response.status}`);
+ const data=await response.json();if(data.s!=='ok'||!data.c?.length)throw new Error(`No ${resolution} candles returned for ${symbol}. Check symbol, token and API access.`);
+ return data.t.map((t,i)=>({time:new Date(t*1000),o:data.o[i],h:data.h[i],l:data.l[i],c:data.c[i],v:data.v[i]}));
+}
+function drawChart(c,a){
+ const dates=c.map(x=>x.time),bb=a.bb;
+ const traces=[
+  {x:dates,open:c.map(x=>x.o),high:c.map(x=>x.h),low:c.map(x=>x.l),close:c.map(x=>x.c),type:'candlestick',name:'Price',increasing:{line:{color:'#00d49a'}},decreasing:{line:{color:'#ff5268'}}},
+  {x:dates,y:a.emaSeries,type:'scatter',mode:'lines',name:'EMA 50',line:{color:'#ffd166',width:1.5}},
+  {x:dates,y:a.smaSeries,type:'scatter',mode:'lines',name:'SMA 20',line:{color:'#61a8ff',width:1.2}},
+  {x:dates,y:bb.map(x=>x[0]),type:'scatter',mode:'lines',name:'BB Upper',line:{color:'rgba(150,190,220,.35)',width:1}},
+  {x:dates,y:bb.map(x=>x[1]),type:'scatter',mode:'lines',name:'BB Lower',line:{color:'rgba(150,190,220,.35)',width:1},fill:'tonexty',fillcolor:'rgba(150,190,220,.06)'}
+ ];
+ Plotly.newPlot('chart',traces,{paper_bgcolor:'#111823',plot_bgcolor:'#111823',font:{color:'#dce6f2'},margin:{l:55,r:20,t:15,b:45},xaxis:{gridcolor:'#263344',rangeslider:{visible:false}},yaxis:{gridcolor:'#263344',side:'right'},legend:{orientation:'h',y:1.12},hovermode:'x unified'},{responsive:true,displaylogo:false});
+}
+function setMtf(id,a){$(id).textContent=a.score+'/100';$(id).style.color=colorScore(a.score);$('t'+id.slice(1)).textContent=verdict(a.score)}
+function showPlan(a,capital,risk){
+ const stop=a.price-2*a.atr,target=a.price+3.5*a.atr,riskPer=a.price-stop;
+ const riskCash=capital*risk/100;
+ const shares=riskPer>0?Math.max(0,Math.min(Math.floor(riskCash/riskPer),Math.floor(capital/a.price))):0;
+ $('entry').textContent=fmt(a.price);$('stop').textContent=fmt(stop);$('target').textContent=fmt(target);
+ $('rr').textContent=riskPer>0?((target-a.price)/riskPer).toFixed(2)+' : 1':'--';
+ $('shares').textContent=`Indicative position size: ${shares.toLocaleString()} shares · Risk budget: ${fmt(riskCash)} · Estimated position value: ${fmt(shares*a.price)}. Excludes fees and slippage.`;
+}
+async function run(){
+ const symbol=$('symbol').value.trim().toUpperCase();if(!symbol){$('status').textContent='Enter a ticker symbol.';return}
+ $('symbol').value=symbol;$('status').textContent='Loading daily, hourly and 15-minute candles…';$('analyze').disabled=true;
+ try{
+  const [d,h,m]=await Promise.all([loadCandles(symbol,'D',365),loadCandles(symbol,'60',30),loadCandles(symbol,'15',5)]);
+  if(d.length<55||h.length<50||m.length<30)throw new Error('Not enough candle history for a reliable calculation on all three timeframes.');
+  const ad=analyze(d),ah=analyze(h),am=analyze(m);datasets={d,h,m};
+  $('score').textContent=ad.score;$('score').style.color=colorScore(ad.score);
+  $('verdict').textContent=verdict(ad.score);$('verdict').style.color=colorScore(ad.score);
+  $('scoreDetail').textContent=`5-candle momentum: ${(ad.ret*100).toFixed(2)}% · Daily trend ${ad.price>ad.ema?'above':'below'} EMA50`;
+  $('price').textContent=fmt(ad.price);$('rsi').textContent=ad.rsi.toFixed(1);$('ema').textContent=fmt(ad.ema);
+  $('volume').textContent=ad.avgVol?((d[d.length-1].v/ad.avgVol).toFixed(2)+'×'):'N/A';
+  setMtf('s15',am);setMtf('s60',ah);setMtf('sD',ad);
+  $('chartTitle').textContent=`${symbol} · Daily candles · SMA20 / EMA50 / Bollinger Bands`;drawChart(d,ad);
+  showPlan(ad,Number($('capital').value)||0,Number($('risk').value)||0);
+  const align=am.score>=60&&ah.score>=60?'Bullish alignment':am.score<40&&ah.score<40?'Bearish alignment':'Mixed signals';
+  $('diagnostics').innerHTML=`<tr><td>Daily trend vs EMA50</td><td class="${ad.price>ad.ema?'good':'bad'}">${ad.price>ad.ema?'Bullish':'Bearish'}</td></tr>
+  <tr><td>RSI momentum</td><td class="${ad.rsi>=50&&ad.rsi<=68?'good':'warn'}">${ad.rsi.toFixed(1)}</td></tr>
+  <tr><td>Volume confirmation</td><td class="${ad.volOk?'good':'warn'}">${ad.volOk?'Above 20-period average':'Not confirmed'}</td></tr>
+  <tr><td>15m / 1h alignment</td><td class="${align==='Bullish alignment'?'good':align==='Bearish alignment'?'bad':'warn'}">${align}</td></tr>`;
+  $('status').textContent=`Loaded ${d.length} daily, ${h.length} hourly and ${m.length} 15-minute candles for ${symbol}.`;
+ }catch(e){$('status').textContent=e.message;console.error(e)}
+ finally{$('analyze').disabled=false}
+}
+$('analyze').addEventListener('click',run);
+$('saveToken').addEventListener('click',()=>{const t=$('token').value.trim();if(t){localStorage.setItem('alpha_finnhub_token',t);$('status').textContent='API token saved in this browser.'}else $('status').textContent='Enter a token before saving.'});
+$('symbol').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+$('token').value=localStorage.getItem('alpha_finnhub_token')||'';
+</script>
+</body>
+</html>
